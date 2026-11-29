@@ -94,10 +94,16 @@ let previousWidth=window.innerWidth;window.addEventListener('resize',()=>{if(win
 $('#ranking-link').onclick=()=>leaveGame(()=>showRanking());$('#teacher-link').onclick=()=>leaveGame(showTeacher);
 setupSound();
 setupRods();
+const rankingParams = new URLSearchParams(location.search);
+const linkedRanking = rankingParams.get('panel') === 'Ranking';
 let accountLoading=true;
-setupAccounts({leave:leaveGame,onAccount:account=>{if(account){playerName=account.name;playerRoom=account.room;playerSchool=account.school||DEFAULT_SCHOOL;localStorage.setItem('oaoa-school',playerSchool)}if(!op)home()},home}).finally(()=>{accountLoading=false});
+setupAccounts({leave:leaveGame,onAccount:account=>{if(account){playerName=account.name;playerRoom=account.room;playerSchool=account.school||DEFAULT_SCHOOL;localStorage.setItem('oaoa-school',playerSchool)}if(!op&&!linkedRanking)home()},home}).finally(()=>{accountLoading=false});
 installPixelIcons();
-home();
+if (linkedRanking) {
+ const route = rankingParams.get('ruta');
+ const selectedLevel = rankingParams.get('nivelRanking');
+ showRanking(Object.hasOwn(LABELS, route) ? route : 'all', /^[1-4]$/.test(selectedLevel) ? selectedLevel : 'all');
+} else home();
 function leaveGame(callback){if(recording||pendingFinishes){toast('Espera un momento mientras guardamos tus puntos.');return}if(op&&recordError&&!confirm('Los puntos de esta partida todavía no se han guardado. ¿Salir de todos modos?'))return;if(op&&!done()&&!confirm('¿Salir de esta operación? Quedará registrada como iniciada.'))return;op=null;callback()}
 function modeOptions(selected){return Object.entries(LABELS).map(([value,label])=>`<option value="${value}" ${value===selected?'selected':''}>${label}</option>`).join('')}
 function levelOptions(selected){return DIFFICULTIES.map(l=>`<option value="${l.id}" ${l.id===Number(selected)?'selected':''}>${l.id} · ${l.label}</option>`).join('')}
