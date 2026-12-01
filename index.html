@@ -26,7 +26,32 @@
 @keyframes reward-coin-pop{0%{transform:translateY(.4rem) scale(.8)}55%{transform:translateY(-.32rem) scale(1.13)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.reward-announcement .reward-coin{animation:none}}
 </style>
-</head><body><header><a class="brand" href="#" id="home-link"><span class="mark epic-mark"><img src="assets/art/oaoa-logo-v5.webp" alt="Logo de aventuras matemáticas" width="62" height="70"></span><span>Aventuras matemáticas en<br><b>San Vicente de Paúl</b></span></a><nav><button id="ranking-link" class="local-rank-trigger" hidden>🏆 Ranking</button><a class="global-rank-link" href="/alma-mater-games/ranking.html?desde=mates">🏆 Ranking</a><button id="teacher-link">Profesor</button><button id="learn-link">Cómo se juega</button><a class="svp-portal-link" href="https://svpaulcarapps.github.io/alma-mater-games/"><img class="juegos-icono" src="https://svpaulcarapps.github.io/alma-mater-games/alma-mater-games-icono-12.png" width="25" height="25" alt=""> Volver a juegos</a><span class="level-tag">OAOA · PRIMARIA</span></nav></header><main id="app"></main><footer><a href="https://svpaulcarapps.github.io/el-secreto-de-las-palabras/" style="display:inline-flex;align-items:center;gap:.45rem;color:inherit;font-weight:700"><img src="https://svpaulcarapps.github.io/el-secreto-de-las-palabras/logo-lengua.png" width="28" height="28" alt=""> El secreto de las palabras ↗</a><span>★ Aventuras matemáticas en San Vicente de Paúl</span><span>Descompón. Relaciona. Encuentra tu camino.</span><span>Creador: Carlos Mercader Conesa</span></footer><dialog id="editor"><form id="editor-form"><button type="button" id="close-editor" class="close" aria-label="Cerrar">×</button><span class="eyebrow" id="editor-label"></span><h2 id="editor-title"></h2><p id="editor-copy"></p><div id="editor-fields"></div><div id="editor-error" role="alert"></div><button class="primary" type="submit" id="editor-submit">Comprobar y dibujar →</button></form></dialog><div id="toast" role="status" aria-live="polite"></div><script>window.OAOA_ASSETS={};(()=>{const API="https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1Mkgc3opXDwvyDG1hSLKZMzZMzZqyf4ALBCoiL9AyapN4YC/exec";const nativeFetch=window.fetch.bind(window);window.fetch=(input,options={})=>{const url=typeof input==='string'?input:String(input);if(!url.startsWith('/api/'))return nativeFetch(input,options);const u=new URL(url,location.origin);const query=Object.fromEntries(u.searchParams);let body=null;try{body=options.body?JSON.parse(options.body):null}catch{}const token=sessionStorage.getItem('oaoa-session')||'';const req={path:u.pathname,method:options.method||'GET',query,body,headers:options.headers||{},token};return nativeFetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(req),credentials:'omit',redirect:'follow'}).then(r=>r.json()).then(result=>{if(result.body&&Object.hasOwn(result.body,'sessionToken')){if(result.body.sessionToken)sessionStorage.setItem('oaoa-session',result.body.sessionToken);else sessionStorage.removeItem('oaoa-session');delete result.body.sessionToken}if(body?.action==='finish'&&result.body?.saved)window.svpCelebrateCoins?.(body.id,result.body.coins);return new Response(JSON.stringify(result.body),{status:result.status||200,headers:{'Content-Type':'application/json'}})},()=>{throw Error('No se ha podido conectar con el juego. Revisa la conexión y vuelve a intentarlo.')})}})();</script><script type="module" src="app.js?v=20261129-guia-ilustrada"></script><script>
+<style>
+.hero-video-trigger {
+ margin: .55rem 0 0 .4rem; vertical-align: middle;
+ display: inline-flex; gap: .55rem; align-items: center; justify-content: center;
+ min-height: 48px; max-width: 100%; padding: .65rem 1.05rem;
+ border: 2px solid white; border-radius: 999px; background: #123769; color: white;
+ box-shadow: 0 4px 16px #081c4570; font: 750 1rem system-ui, sans-serif;
+ white-space: nowrap; cursor: pointer;
+}
+.hero-video-trigger:hover { background: #195397; }
+.hero-video-trigger:focus-visible { outline: 3px solid #ffdc72; outline-offset: 3px; }
+#hero-video-dialog {
+ box-sizing: border-box; width: min(94vw, 880px); max-width: 94vw;
+ max-height: 92dvh; margin: auto; padding: 1rem; overflow: auto;
+ border: 0; border-radius: 1rem; color: white; background: #101f36;
+}
+#hero-video-dialog::backdrop { background: #071427d9; }
+.hero-video-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; }
+.hero-video-header h2 { margin: 0; font-size: clamp(1rem, 3vw, 1.4rem); color: inherit; }
+.hero-video-header button {
+ min-height: 44px; margin: 0; padding: .4rem .8rem; border: 1px solid #b0bfce;
+ border-radius: .6rem; color: white; background: #234466; cursor: pointer;
+}
+#hero-video-dialog video { display: block; width: 100%; max-height: 73dvh; background: black; }
+</style>
+</head><body><header><a class="brand" href="#" id="home-link"><span class="mark epic-mark"><img src="assets/art/oaoa-logo-v5.webp" alt="Logo de aventuras matemáticas" width="62" height="70"></span><span>Aventuras matemáticas en<br><b>San Vicente de Paúl</b></span></a><nav><button id="ranking-link" class="local-rank-trigger" hidden>🏆 Ranking</button><a class="global-rank-link" href="/alma-mater-games/ranking.html?desde=mates">🏆 Ranking</a><button id="teacher-link">Profesor</button><button id="learn-link">Cómo se juega</button><a class="svp-portal-link" href="https://svpaulcarapps.github.io/alma-mater-games/"><img class="juegos-icono" src="https://svpaulcarapps.github.io/alma-mater-games/alma-mater-games-icono-12.png" width="25" height="25" alt=""> Volver a juegos</a><span class="level-tag">OAOA · PRIMARIA</span></nav></header><main id="app"></main><footer><a href="https://svpaulcarapps.github.io/el-secreto-de-las-palabras/" style="display:inline-flex;align-items:center;gap:.45rem;color:inherit;font-weight:700"><img src="https://svpaulcarapps.github.io/el-secreto-de-las-palabras/logo-lengua.png" width="28" height="28" alt=""> El secreto de las palabras ↗</a><span>★ Aventuras matemáticas en San Vicente de Paúl</span><span>Descompón. Relaciona. Encuentra tu camino.</span><span>Creador: Carlos Mercader Conesa</span></footer><dialog id="editor"><form id="editor-form"><button type="button" id="close-editor" class="close" aria-label="Cerrar">×</button><span class="eyebrow" id="editor-label"></span><h2 id="editor-title"></h2><p id="editor-copy"></p><div id="editor-fields"></div><div id="editor-error" role="alert"></div><button class="primary" type="submit" id="editor-submit">Comprobar y dibujar →</button></form></dialog><div id="toast" role="status" aria-live="polite"></div><script>window.OAOA_ASSETS={};(()=>{const API="https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1Mkgc3opXDwvyDG1hSLKZMzZMzZqyf4ALBCoiL9AyapN4YC/exec";const nativeFetch=window.fetch.bind(window);window.fetch=(input,options={})=>{const url=typeof input==='string'?input:String(input);if(!url.startsWith('/api/'))return nativeFetch(input,options);const u=new URL(url,location.origin);const query=Object.fromEntries(u.searchParams);let body=null;try{body=options.body?JSON.parse(options.body):null}catch{}const token=sessionStorage.getItem('oaoa-session')||'';const req={path:u.pathname,method:options.method||'GET',query,body,headers:options.headers||{},token};return nativeFetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(req),credentials:'omit',redirect:'follow'}).then(r=>r.json()).then(result=>{if(result.body&&Object.hasOwn(result.body,'sessionToken')){if(result.body.sessionToken)sessionStorage.setItem('oaoa-session',result.body.sessionToken);else sessionStorage.removeItem('oaoa-session');delete result.body.sessionToken}if(body?.action==='finish'&&result.body?.saved)window.svpCelebrateCoins?.(body.id,result.body.coins);return new Response(JSON.stringify(result.body),{status:result.status||200,headers:{'Content-Type':'application/json'}})},()=>{throw Error('No se ha podido conectar con el juego. Revisa la conexión y vuelve a intentarlo.')})}})();</script><script type="module" src="app.js?v=20261201-video-inicio"></script><script>
 (() => {
   const celebrated = new Set();
   let announcement, dismiss;
@@ -50,6 +75,39 @@
     clearTimeout(dismiss);
     dismiss = setTimeout(() => { announcement.hidden = true; }, 3500);
   };
+})();
+</script>
+<dialog id="hero-video-dialog" aria-labelledby="hero-video-title">
+ <div class="hero-video-header">
+  <h2 id="hero-video-title">Aventuras Matemáticas</h2>
+  <form method="dialog"><button autofocus>Cerrar vídeo</button></form>
+ </div>
+ <video controls playsinline preload="none" aria-labelledby="hero-video-title"
+  src="assets/video/alma-mater-games-matematicas.mp4"></video>
+ <p id="hero-video-error" role="status" hidden>No se pudo cargar el vídeo. Cierra el reproductor y vuelve a intentarlo.</p>
+</dialog>
+<script>
+(() => {
+ const dialog = document.querySelector('#hero-video-dialog');
+ const video = dialog.querySelector('video');
+ const error = document.querySelector('#hero-video-error');
+ let trigger;
+ document.querySelector('#app').addEventListener('click', event => {
+  const button = event.target.closest('.hero-video-trigger');
+  if (!button || dialog.open) return;
+  trigger = button;
+  error.hidden = true;
+  if (video.error) video.load();
+  dialog.showModal();
+  video.play().catch(() => {
+   if (video.error && dialog.open) error.hidden = false;
+  });
+ });
+ video.addEventListener('error', () => { if (dialog.open) error.hidden = false; });
+ dialog.addEventListener('close', () => {
+  video.pause();
+  trigger?.focus();
+ });
 })();
 </script>
 </body></html>
