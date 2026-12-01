@@ -54,7 +54,7 @@ export function openTangram({host,level=1,player,api,home,onPoints}){
   if(solved)return;if(busy||!run){message(run?'Un momento, estoy guardando…':'Todavía estoy conectando con el juego. Espera un segundo y vuelve a pulsar.');if(!run&&!busy)void begin();return}
   try{checkTangram(task,pieces)}catch(e){mistakes=Math.min(1000,mistakes+1);message(e.message);return}
   busy=saving=true;$('#tg-result').innerHTML='';board();message('Guardando el reto…');
-  try{const saved=await api({action:'finish',id:run,actions:[tangramEvidence(pieces)],mistakes});solved=true;onPoints?.(saved);if(active()){$('#tg-result').innerHTML=`<div class="tg-ok"><strong>¡Tangram conseguido!</strong><p>+${saved.points} puntos${saved.coins?' · +'+saved.coins+' monedas':''}</p></div>`;message('¡Muy bien! Prueba otro reto.')}}
+  try{const saved=await api({action:'finish',id:run,actions:[tangramEvidence(pieces)],mistakes});solved=true;onPoints?.(saved);if(active()){$('#tg-result').innerHTML=`<div class="tg-ok"><strong>¡Tangram conseguido!</strong><p>+${saved.points} puntos${saved.coins?' · <span class="reward-coin reward-coin-inline" aria-hidden="true">★</span> +'+saved.coins+' monedas':''}</p></div>`;message('¡Muy bien! Prueba otro reto.')}}
   catch(e){if(active()){
    message(e.message+' Tus piezas siguen en su sitio.');
    $('#tg-result').innerHTML='<button id="tg-save-retry" class="primary">Volver a guardar los puntos</button>';

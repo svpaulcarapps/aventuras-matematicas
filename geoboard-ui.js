@@ -55,7 +55,7 @@ export function openGeoboard({host,course=1,level=1,player,api,home,onPoints,fre
    if(!run)throw Error('Primero inicia el reto.');
    const saved=await api({action:'finish',id:run,actions:[pendingEvidence],mistakes});
    solved=true;if(!earned){earned=true;onPoints?.(saved)}
-   if(active()){$('#geo-result').innerHTML=`<div class="geo-success"><strong>¡Reto conseguido!</strong><p>+${saved.points} puntos${saved.coins?' · +'+saved.coins+' monedas':''}</p><p>${esc(task.explanation||'Has construido una figura que cumple todas las condiciones.')}</p></div>`;message('Reto guardado. Puedes probar otra figura en el siguiente reto.');}
+   if(active()){$('#geo-result').innerHTML=`<div class="geo-success"><strong>¡Reto conseguido!</strong><p>+${saved.points} puntos${saved.coins?' · <span class="reward-coin reward-coin-inline" aria-hidden="true">★</span> +'+saved.coins+' monedas':''}</p><p>${esc(task.explanation||'Has construido una figura que cumple todas las condiciones.')}</p></div>`;message('Reto guardado. Puedes probar otra figura en el siguiente reto.');}
   }catch(e){if(active()){$('#geo-result').innerHTML='<button id="geo-retry" class="primary">Volver a guardar</button>';$('#geo-retry').onclick=save;message(e.message+' Tu figura sigue aquí.');}}
   finally{saving=false;if(active()){controlsLocked(false);board()}}
  }
