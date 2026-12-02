@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La araña · OAOA</title>
 <style>
+html.embedded body{background:#f3f8ff}html.embedded main{margin:0 auto;width:min(100%,52rem);border-radius:0;box-shadow:none}html.embedded .back{display:none}
 *{box-sizing:border-box}body{margin:0;background:#f1f5fb;color:#142945;font:1rem/1.5 system-ui,sans-serif}
 main{width:min(100% - 2rem,38rem);margin:clamp(1rem,6vw,4rem) auto;background:#fff;padding:clamp(1rem,5vw,2rem);border-radius:1.5rem;box-shadow:0 12px 35px #0f24451a}
 h1{margin:0;font-size:2rem}p{margin:.65rem 0}label{display:block;font-weight:650}select,input,button{font:inherit;border:1px solid #aebccd;border-radius:.65rem;padding:.65rem .8rem;min-height:44px}
@@ -16,7 +17,7 @@ select,input{background:white;color:inherit}input{width:7rem}button{background:#
 </head>
 <body>
 <main>
-<a href="../">← Volver a Aventuras Matemáticas</a>
+<a class="back" href="../">← Volver a Aventuras Matemáticas</a>
 <h1>La araña</h1>
 <p>Reparte en partes iguales. Escribe cuánto recibe cada persona.</p>
 <label for="exercise">Ejercicio</label>
@@ -36,6 +37,7 @@ select,input{background:white;color:inherit}input{width:7rem}button{background:#
 <button type="button" class="secondary" id="again" hidden>Siguiente ejercicio</button>
 </main>
 <script>
+document.documentElement.classList.toggle('embedded', new URLSearchParams(location.search).has('jugando'));
 const exercises = [[34, 2], [63, 3], [370, 3]];
 const units = new Map([[100, 'centenas'], [10, 'decenas'], [1, 'unidades']]);
 const byId = id => document.getElementById(id);
@@ -83,7 +85,7 @@ function showCounters() {
   }));
   share.disabled = !step || given >= step.perPerson / step.place;
   byId('share-state').textContent = given && step
-    ? 'Cada persona tiene ' + given + ' piezas de ' + step.place + ' en este paso.'
+    ? 'Cada persona tiene ' + given + (given === 1 ? ' pieza de ' : ' piezas de ') + step.place + ' en este paso.'
     : '';
 }
 
