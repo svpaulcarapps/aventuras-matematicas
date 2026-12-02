@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La araña · OAOA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fb;color:#142945;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100% - 2rem,38rem);margin:clamp(1rem,6vw,4rem) auto;background:#fff;padding:clamp(1rem,5vw,2rem);border-radius:1.5rem;box-shadow:0 12px 35px #0f24451a}
+h1{margin:0;font-size:2rem}p{margin:.65rem 0}label{display:block;font-weight:650}select,input,button{font:inherit;border:1px solid #aebccd;border-radius:.65rem;padding:.65rem .8rem;min-height:44px}
+select,input{background:white;color:inherit}input{width:7rem}button{background:#164a81;color:#fff;cursor:pointer;border-color:transparent}.secondary{background:#e8eff7;color:#163b61}
+:focus-visible{outline:3px solid #8556c9;outline-offset:3px}.operation{font-size:2rem;font-weight:750;margin:.8rem 0 .4rem}.branches{list-style:none;padding:0 0 0 1.6rem;border-left:2px solid #38577b;margin:.5rem 0 .65rem .4rem}
+.branches li{position:relative;padding:.4rem 0;min-height:2.4rem;font-variant-numeric:tabular-nums}.branches li::before{content:"";position:absolute;left:-1.6rem;top:50%;width:1.1rem;border-top:2px solid #38577b}
+.counters {display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}.counters span {display:grid;place-items:center;min-width:2rem;height:2rem;border-radius:.35rem;background:#d9eefc;border:1px solid #87afd5;color:#164a81;font-weight:700}.name{color:#4a6078;font-size:.85rem;display:block}.row{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}.note{color:#344e69;min-height:1.5rem}.remainder{font-weight:750} [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Volver a Aventuras Matemáticas</a>
+<h1>La araña</h1>
+<p>Reparte en partes iguales. Escribe cuánto recibe cada persona.</p>
+<label for="exercise">Ejercicio</label>
+<select id="exercise"><option value="0">34 ÷ 2</option><option value="1">63 ÷ 3</option><option value="2">370 ÷ 3</option></select>
+<p id="context"></p>
+<div id="operation" class="operation"></div>
+<ul id="branches" class="branches" aria-label="Reparto por persona"></ul>
+<p id="remainder" class="remainder" hidden></p>
+<form id="answer">
+<label id="question" for="amount"></label>
+<div id="counters" class="counters" aria-hidden="true"></div>
+<button type="button" class="secondary" id="share">Dar una pieza a cada persona</button>
+<p id="share-state" class="note" role="status"></p>
+<div class="row"><input id="amount" type="number" inputmode="numeric" min="0" max="999" required><button>Comprobar</button><button type="button" class="secondary" id="hint">Pista</button></div>
+</form>
+<p id="feedback" class="note" role="status"></p>
+<button type="button" class="secondary" id="again" hidden>Siguiente ejercicio</button>
+</main>
+<script>
+const exercises = [[34, 2], [63, 3], [370, 3]];
+const units = new Map([[100, 'centenas'], [10, 'decenas'], [1, 'unidades']]);
+const byId = id => document.getElementById(id);
+const exercise = byId('exercise');
+const amount = byId('amount');
+const feedback = byId('feedback');
+let dividend, divisor, stages, stage, given;
+
+function plan(dividend, divisor) {
+  let available = dividend;
+  const steps = [];
+  for (const place of [100, 10, 1]) {
+    const groups = Math.floor(available / place);
+    if (!groups) continue;
+    const perPerson = Math.floor(groups / divisor) * place;
+    steps.push({ place, groups, perPerson });
+    available -= perPerson * divisor;
+  }
+  return { steps, remainder: available };
+}
+
+function drawBranches() {
+  const partials = stages.steps.slice(0, stage).map(step => step.perPerson).filter(Boolean);
+  byId('branches').replaceChildren(...Array.from({ length: divisor }, (_, index) => {
+    const item = document.createElement('li');
+    const label = document.createElement('span');
+    label.className = 'name';
+    label.textContent = 'Persona ' + (index + 1);
+    item.append(label, partials.join(' + ') || '…');
+    if (stage > stages.steps.length && index === 0) {
+      item.append(' = ' + partials.reduce((sum, value) => sum + value, 0));
+    }
+    return item;
+  }));
+}
+
+function showCounters() {
+  const step = stages.steps[stage];
+  const share = byId('share');
+  share.hidden = !step;
+  byId('counters').replaceChildren(...Array.from({ length: step ? step.groups - given * divisor : 0 }, () => {
+    const piece = document.createElement('span');
+    piece.textContent = step.place;
+    return piece;
+  }));
+  share.disabled = !step || given >= step.perPerson / step.place;
+  byId('share-state').textContent = given && step
+    ? 'Cada persona tiene ' + given + ' piezas de ' + step.place + ' en este paso.'
+    : '';
+}
+
+byId('share').addEventListener('click', () => {
+  const step = stages.steps[stage];
+  if (!step || given >= step.perPerson / step.place) return;
+  given++;
+  showCounters();
+});
+
+function question() {
+  given = 0;
+  showCounters();
+  drawBranches();
+  const step = stages.steps[stage];
+  if (step) {
+    byId('question').textContent = 'Hay ' + step.groups + ' ' + units.get(step.place)
+      + ' para repartir. ¿Qué cantidad recibe cada persona en este paso?';
+  } else {
+    byId('question').textContent = 'Suma las cantidades de una línea. ¿Cuánto recibe cada persona en total?';
+  }
+  amount.value = '';
+}
+
+function reset() {
+  [dividend, divisor] = exercises[Number(exercise.value)];
+  stages = plan(dividend, divisor);
+  stage = 0;
+  byId('context').textContent = 'Tienes ' + dividend + ' fichas para repartir por igual entre ' + divisor + ' personas.';
+  byId('operation').textContent = dividend + ' ÷ ' + divisor;
+  byId('answer').hidden = false;
+  byId('remainder').hidden = true;
+  byId('again').hidden = true;
+  feedback.textContent = '';
+  question();
+}
+
+byId('answer').addEventListener('submit', event => {
+  event.preventDefault();
+  const step = stages.steps[stage];
+  const expected = step ? step.perPerson : (dividend - stages.remainder) / divisor;
+  if (amount.valueAsNumber !== expected) {
+    feedback.textContent = 'Prueba otra vez. Puedes pedir una pista.';
+    return;
+  }
+  stage++;
+  if (step) {
+    const unshared = step.groups - step.perPerson / step.place * divisor;
+    question();
+    feedback.textContent = step.place > 1 && unshared
+      ? 'Quedan ' + unshared + ' sin repartir de ese orden. Cada una se cambia por 10 del orden siguiente.'
+      : 'Cada persona recibe ' + expected + ' en este paso.';
+    amount.focus();
+    return;
+  }
+  drawBranches();
+  byId('remainder').textContent = 'Resto = ' + stages.remainder;
+  byId('remainder').hidden = false;
+  byId('answer').hidden = true;
+  feedback.textContent = 'Comprobación: ' + divisor + ' × ' + expected + ' + ' + stages.remainder + ' = ' + dividend + '.';
+  byId('again').hidden = false;
+  byId('again').focus();
+});
+
+byId('hint').addEventListener('click', () => {
+  const step = stages.steps[stage];
+  feedback.textContent = step
+    ? 'Reparte las ' + units.get(step.place) + ' entre ' + divisor + ' personas. Escribe la cantidad que valen las de una persona.'
+    : 'Lee una sola línea de la araña y suma sus números.';
+});
+
+exercise.addEventListener('change', reset);
+byId('again').addEventListener('click', () => {
+  exercise.selectedIndex = (exercise.selectedIndex + 1) % exercises.length;
+  reset();
+  amount.focus();
+});
+reset();
+</script>
+</body>
+</html>

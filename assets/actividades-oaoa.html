@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividades OAOA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5fc;color:#153352;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100% - 2rem,40rem);margin:clamp(1rem,6vw,4rem) auto;background:#fff;padding:clamp(1rem,5vw,2rem);border-radius:1.5rem;box-shadow:0 12px 35px #0f24451a}
+h1{margin:.45rem 0}a{color:#164a81}fieldset{border:0;padding:0;margin:1rem 0}legend,label{font-weight:650}label{display:block}
+button,select,input{font:inherit;border:1px solid #aebccd;border-radius:.65rem;min-height:44px;padding:.55rem .75rem;margin:.25rem .25rem .25rem 0}button{background:#164a81;color:#fff;cursor:pointer;border-color:transparent}button:disabled{opacity:.55;cursor:default}input{width:7rem}
+:focus-visible{outline:3px solid #8556c9;outline-offset:3px}
+.square{display:grid;grid-template-columns:repeat(var(--side),1fr);aspect-ratio:1;width:min(60vw,14rem);gap:2px;margin:1rem 0}
+.square span{background:#edf4fc;border:1px solid #4679ae}.square .filled{background:#75baed}.strip{display:flex;width:100%;margin:.5rem 0 1rem;min-height:2.5rem;border:2px solid #164a81}
+.strip span{flex:1;background:#e6f4ff;border-left:1px dashed #164a81}.strip span:first-child{border:0}.object{height:1.4rem;background:#efac29;border:2px solid #8a5700;border-radius:4px}.ref{font-size:.875rem;color:#486784} [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Volver a Aventuras Matemáticas</a>
+<section id="squares" hidden>
+<h1>Cuadrados perfectos</h1>
+<p class="ref">OAOA 5.º · Pura potencia · pág. 49</p>
+<p>Construye un cuadrado. Cada casilla mide 1 cm de lado.</p>
+<label for="side">Longitud del lado</label><select id="side"><option value="3">3 cm</option><option value="4">4 cm</option><option value="5">5 cm</option></select>
+<div id="cells" class="square" aria-hidden="true"></div>
+<button id="add-row" type="button">Añadir una fila</button>
+<p id="square-state" role="status"></p>
+<form id="square-form" hidden>
+<label for="area">¿Cuántos centímetros cuadrados ocupa?</label><input id="area" type="number" min="1" required inputmode="numeric">
+<button>Comprobar el área</button>
+</form>
+<p id="square-result" role="status"></p>
+</section>
+<section id="measure" hidden>
+<h1>La fracción como medida</h1>
+<p class="ref">OAOA 6.º · Doblando papel · pág. 134</p>
+<p>Dobla la tira unidad en partes iguales. Después mide el dibujo usando esas partes.</p>
+<label for="target">Dibujo para medir</label><select id="target"><option value="0">Lápiz</option><option value="1">Tenedor</option><option value="2">Regla</option></select>
+<div id="tape" class="strip" aria-label="Tira unidad"></div>
+<div id="object" class="object" aria-hidden="true"></div>
+<button id="fold">Doblar por la mitad</button><button id="unfold">Deshacer un doblez</button>
+<p id="fold-info" role="status"></p>
+<form id="measure-form">
+<label for="numerator">¿Cuántas partes de la tira mide el dibujo?</label><input id="numerator" type="number" min="0" required inputmode="numeric">
+<button>Comprobar la medida</button>
+</form>
+<p id="measure-result" role="status"></p>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const mode = new URLSearchParams(location.search).get('ruta');
+let side = 3;
+let rows = 0;
+let pieces = 1;
+const lengths = [{n: 1, d: 2}, {n: 3, d: 4}, {n: 5, d: 8}];
+
+function renderSquare() {
+  const cells = byId('cells');
+  cells.style.setProperty('--side', side);
+  cells.replaceChildren(...Array.from({length: side ** 2}, (_, i) => {
+    const cell = document.createElement('span');
+    if (i < rows * side) cell.className = 'filled';
+    return cell;
+  }));
+  byId('add-row').disabled = rows === side;
+  byId('square-form').hidden = rows !== side;
+  byId('square-state').textContent = rows + ' de ' + side + ' filas de ' + side + ' casillas.';
+}
+
+byId('side').addEventListener('change', event => {
+  side = Number(event.target.value);
+  rows = 0;
+  byId('area').value = '';
+  byId('square-result').textContent = '';
+  renderSquare();
+});
+byId('add-row').addEventListener('click', () => {
+  rows = Math.min(rows + 1, side);
+  renderSquare();
+  if (rows === side) byId('area').focus();
+});
+byId('square-form').addEventListener('submit', event => {
+  event.preventDefault();
+  byId('square-result').textContent = byId('area').valueAsNumber === side ** 2
+    ? side + ' cm × ' + side + ' cm = ' + side ** 2 + ' cm². ' + side + '² = ' + side ** 2 + '.'
+    : 'Multiplica el número de filas por las casillas de cada fila.';
+});
+
+function renderStrip() {
+  const {n, d} = lengths[Number(byId('target').value)];
+  byId('object').style.width = 100 * n / d + '%';
+  byId('tape').replaceChildren(...Array.from({length: pieces}, () => document.createElement('span')));
+  byId('fold').disabled = pieces === 8;
+  byId('unfold').disabled = pieces === 1;
+  byId('fold-info').textContent = pieces === 1 ? 'La tira está entera.' : 'La tira tiene ' + pieces + ' partes iguales.';
+  byId('measure-result').textContent = '';
+  byId('numerator').value = '';
+}
+byId('target').addEventListener('change', () => { pieces = 1; renderStrip(); });
+byId('fold').addEventListener('click', () => { pieces *= 2; renderStrip(); });
+byId('unfold').addEventListener('click', () => { pieces /= 2; renderStrip(); });
+byId('measure-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const {n, d} = lengths[Number(byId('target').value)];
+  const amount = byId('numerator').valueAsNumber;
+  const note = byId('measure-result');
+  if (pieces * n % d !== 0) note.textContent = 'El dibujo termina entre dos marcas. Dobla la tira una vez más.';
+  else if (amount * d !== pieces * n) note.textContent = 'Cuenta las partes enteras que ocupa el dibujo desde la izquierda.';
+  else note.textContent = 'El dibujo mide ' + amount + '/' + pieces + ' de la tira unidad.';
+});
+if (mode === 'medida') {
+  document.title = 'La fracción como medida · OAOA';
+  byId('measure').hidden = false;
+  renderStrip();
+} else {
+  document.title = 'Cuadrados perfectos · OAOA';
+  byId('squares').hidden = false;
+  renderSquare();
+}
+</script>
+</body>
+</html>
