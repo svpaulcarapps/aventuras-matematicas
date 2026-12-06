@@ -16,7 +16,7 @@ const n=v=>Number(v.toFixed(3));
 const move=(content,from,to,angle=0)=>`<g transform="translate(${to[0]} ${to[1]}) rotate(${angle}) translate(${-from[0]} ${-from[1]})">${content}</g>`;
 function limb(content,from,to,endFrom,endTo){const vx=endFrom[0]-from[0],vy=endFrom[1]-from[1],dx=endTo[0]-to[0],dy=endTo[1]-to[1],d=vx*vx+vy*vy,a=(dx*vx+dy*vy)/d,b=(dy*vx-dx*vy)/d;return `<g transform="matrix(${n(a)} ${n(b)} ${n(-b)} ${n(a)} ${n(to[0]-a*from[0]+b*from[1])} ${n(to[1]-b*from[0]-a*from[1])})">${content}</g>`}
 export function spriteFrames(a,layers={}){
- if(CHARACTER_SHEETS[a.character])return sheetFrames(a,CHARACTER_SHEETS[a.character],'oaoa-character-'+a.character,'character');
+ if(CHARACTER_SHEETS[a.character])return sheetFrames(a,CHARACTER_SHEETS[a.character],'oaoa-character-'+a.character,'avatar-character');
  const costume=costumeById(a.costume);if(costume?.variants?.[a.character])return sheetFrames(a,costume.variants[a.character],'oaoa-costume-'+costume.id+'-'+a.character,'costume',costume.id);
 
  const extra=['curly','bob'].includes(a.character),uniform=(a.outfit===7?'formal':'summer')+(extra?'2':''),girl=['girl','bob'].includes(a.character),motion=a.motion||'still',row=(girl?4:0)+({still:0,jump:1,thumb:2,dance:3}[motion]||0),bare=a.equipment?.feet==='hobbitfeet',id='oaoa-sprites-'+uniform+(bare?'-bare':''),source=(bare?BARE_SPRITES:SPRITES)[uniform],uid='attachments-'+(++serial);
