@@ -1,14 +1,14 @@
-import {costumeById} from './costumes.js?v=20261210-vestuario';
+import {costumeById} from './costumes.js?v=20261210-fotogramas';
 // Characters drawn as a complete 4 × 4 sheet (rows: still, jump, thumb, dance), like the costumes.
 export const CHARACTER_SHEETS={
- curly:'assets/characters/leo-uniforme-hd-v1.png',
- bob:'assets/characters/nora-uniforme-hd-v1.png',
+ curly:'assets/characters/leo-uniforme-hd-v1-encuadre.png',
+ bob:'assets/characters/nora-uniforme-hd-v1-encuadre.png',
  
- boy:'assets/characters/nico-uniforme-hd-v1.png',
+ boy:'assets/characters/nico-uniforme-hd-v1-encuadre.png',
  girl:'assets/characters/alba-uniforme-hd-v1.png',
- vulpi:'assets/characters/vulpi-jr-uniforme-v2.png',
+ vulpi:'assets/characters/vulpi-jr-uniforme-v2-encuadre.png',
  amina:'assets/characters/amina-uniforme-v1.png',
- bruno:'assets/characters/bruno-uniforme-v1.png'};
+ bruno:'assets/characters/bruno-uniforme-v1-encuadre.png'};
 const BARE_SPRITES={summer:'assets/art/feet-summer-v5.webp',formal:'assets/art/feet-formal-v5.webp',summer2:'assets/art/feet-summer2-v5.webp',formal2:'assets/art/feet-formal2-v5.webp'};
 const SPRITES={summer:'assets/pixel/avatars-summer-v4.webp',formal:'assets/pixel/avatars-formal-v3.webp',summer2:'assets/art/avatars-summer-v5.webp',formal2:'assets/art/avatars-formal-v5.webp'};
 // Attachment landmarks are in the same 48 × 72 coordinate system as the avatar.
@@ -42,12 +42,12 @@ export function spriteFrames(a,layers={}){
  if(layers.hands){const angle=Math.atan2(rightHand[1]-(body[1]-8),rightHand[0]-(body[0]+10))*180/Math.PI-78;pieces+=move(layers.hands,[37.3,46.8],rightHand,angle);}
  if(layers.head)pieces+=move(layers.head,[25,20],head);
  if(layers.face)pieces+=move(layers.face,[25,16.5],head);
- return `<g class="sprite-frame frame-${i}" data-pose="${motion}-${i}"><defs>${mask}</defs><g${holes?` mask="url(#${uid}-shoe-${i})"`:''}><svg x="-12" y="0" width="72" height="72" viewBox="${i*221.75} ${row*221.75} 221.75 221.75" overflow="hidden"><use href="#${id}"/></svg></g>${pieces}</g>`;
+ return `<g class="sprite-frame frame-${i}" data-pose="${motion}-${i}"><defs>${mask}</defs><g${holes?` mask="url(#${uid}-shoe-${i})"`:''}><svg x="-12" y="0" width="72" height="72" style="width:72px;height:72px" viewBox="${i*221.75} ${row*221.75} 221.75 221.75" overflow="hidden"><use href="#${id}"/></svg></g>${pieces}</g>`;
  }).join('');
 }
 
 function sheetFrames(a,asset,id,kind,name=a.character){
  const row=({still:0,jump:1,thumb:2,dance:3}[a.motion]||0);
  if(typeof document!=='undefined'&&!document.getElementById(id)){let defs=document.getElementById('oaoa-sprite-defs');if(!defs){const holder=document.createElementNS('http://www.w3.org/2000/svg','svg');holder.setAttribute('aria-hidden','true');holder.style.cssText='position:absolute;width:0;height:0;overflow:hidden';holder.innerHTML='<defs id="oaoa-sprite-defs"></defs>';document.body.append(holder);defs=document.getElementById('oaoa-sprite-defs')}const image=document.createElementNS('http://www.w3.org/2000/svg','image');image.id=id;image.setAttribute('width','1536');image.setAttribute('height','1536');image.setAttribute('href',window.OAOA_ASSETS?.[asset]||new URL(asset,import.meta.url).href);defs.append(image)}
- return Array.from({length:4},(_,i)=>`<g class="sprite-frame frame-${i}" data-${kind}="${name}" data-pose="${a.motion||'still'}-${i}"><svg x="-12" y="0" width="72" height="72" viewBox="${i*384} ${row*384} 384 384" overflow="hidden"><use href="#${id}"/></svg></g>`).join('');
+ return Array.from({length:4},(_,i)=>`<g class="sprite-frame frame-${i}" data-${kind}="${name}" data-pose="${a.motion||'still'}-${i}"><svg x="-12" y="0" width="72" height="72" style="width:72px;height:72px" viewBox="${i*384} ${row*384} 384 384" overflow="hidden"><use href="#${id}"/></svg></g>`).join('');
 }
