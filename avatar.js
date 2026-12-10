@@ -1,5 +1,5 @@
-import {costumeById} from './costumes.js?v=20261210-vestuario2';
-import {spriteFrames} from './professional-sprites.js?v=20261210-leo-nora-hd';
+import {costumeById} from './costumes.js?v=20261210-fotogramas';
+import {spriteFrames} from './professional-sprites.js?v=20261210-fotogramas';
 import {validEquipment} from './rewards.js?v=20261120-guia-v2';
 export const SKINS=['#f8d5ae','#eeb789','#d89765','#ba7952','#8c513a','#60382d'];
 export const HAIRS=['#342c32','#684331','#a75d2e','#eac35b','#b72f4f','#4165a0','#eeedf5','#293c6b'];
@@ -14,5 +14,5 @@ export function avatarSvg(raw={},label='Avatar del jugador'){
 
  const motion=a.motion||'still';
  const frames=spriteFrames(a,{});
- const safe=String(label).replace(/[&<>"']/g,'');return `<svg class="pupil-avatar motion-${motion}" role="img" aria-label="${safe}" viewBox="0 0 48 72" xmlns="http://www.w3.org/2000/svg">${frames}</svg>`;
+ const safe=String(label).replace(/[&<>"']/g,'');return `<svg class="pupil-avatar motion-${motion}" role="img" aria-label="${safe}" viewBox="0 0 48 72" overflow="visible" xmlns="http://www.w3.org/2000/svg">${frames}</svg>`;
 }
