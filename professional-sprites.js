@@ -1,6 +1,8 @@
 import {costumeById} from './costumes.js?v=20261121-capirote-bajo';
 // Characters drawn as a complete 4 × 4 sheet (rows: still, jump, thumb, dance), like the costumes.
-export const CHARACTER_SHEETS={vulpi:'assets/characters/vulpi-jr-v1.webp'};
+export const CHARACTER_SHEETS={vulpi:'assets/characters/vulpi-jr-v1.webp',
+ amina:'assets/characters/amina-uniforme-v1.png',
+ bruno:'assets/characters/bruno-uniforme-v1.png'};
 const BARE_SPRITES={summer:'assets/art/feet-summer-v5.webp',formal:'assets/art/feet-formal-v5.webp',summer2:'assets/art/feet-summer2-v5.webp',formal2:'assets/art/feet-formal2-v5.webp'};
 const SPRITES={summer:'assets/pixel/avatars-summer-v4.webp',formal:'assets/pixel/avatars-formal-v3.webp',summer2:'assets/art/avatars-summer-v5.webp',formal2:'assets/art/avatars-formal-v5.webp'};
 // Attachment landmarks are in the same 48 × 72 coordinate system as the avatar.
