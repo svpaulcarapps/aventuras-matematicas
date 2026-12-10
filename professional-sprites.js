@@ -1,6 +1,9 @@
 import {costumeById} from './costumes.js?v=20261210-vestuario';
 // Characters drawn as a complete 4 × 4 sheet (rows: still, jump, thumb, dance), like the costumes.
 export const CHARACTER_SHEETS={
+ curly:'assets/characters/leo-uniforme-hd-v1.png',
+ bob:'assets/characters/nora-uniforme-hd-v1.png',
+ 
  boy:'assets/characters/nico-uniforme-hd-v1.png',
  girl:'assets/characters/alba-uniforme-hd-v1.png',
  vulpi:'assets/characters/vulpi-jr-uniforme-v2.png',
