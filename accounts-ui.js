@@ -1,6 +1,6 @@
 import {COSTUMES} from './costumes.js?v=20261206-vulpi2';
 import {DEFAULT_SCHOOL,schoolName,schoolOptions} from './schools.js?v=20261120-guia-v2';
-import {avatarSvg,DEFAULT_AVATAR} from './avatar.js?v=20261206-vulpi2';
+import {avatarSvg,DEFAULT_AVATAR} from './avatar.js?v=20261210-alma-mater';
 const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rooms=(selected='3A')=>['1','2','3','4','5','6'].flatMap(g=>['A','B','C','D'].map(c=>g+c)).map(r=>`<option value="${r}" ${r===selected?'selected':''}>${r[0]}º${r[1]}</option>`).join('');
 let account=null,adminKey='',hooks;
@@ -174,7 +174,7 @@ function showChangePassword(){
 function showAvatar(){
  let fresh=account,saved={};try{saved=typeof fresh?.avatar==='string'?JSON.parse(fresh.avatar):fresh?.avatar||{}}catch{}if(!saved||typeof saved!=='object')saved={};
  let draft={...DEFAULT_AVATAR,...saved,outfit:0,accessory:'none',equipment:{},motion:'still',costume:saved.costume||'none'},presentationTimer;
- const characters=[['boy','Nico'],['girl','Alba'],['curly','Leo'],['bob','Nora'],['vulpi','Vulpi Junior']];if(!characters.some(([id])=>id===draft.character))draft.character='boy';
+ const characters=[['boy','Nico'],['girl','Alba'],['curly','Leo'],['bob','Nora'],['vulpi','Vulpi Junior'],['amina','Amina'],['bruno','Bruno']];if(!characters.some(([id])=>id===draft.character))draft.character='boy';
  const available=c=>!!c.variants?.[draft.character],owned=c=>!Number(c.coins||0)||(fresh?.ownedCostumes||[]).includes(c.id);
  if(draft.costume!=='none'&&!available(COSTUMES.find(c=>c.id===draft.costume)||{}))draft.costume='none';
  const app=$('#app');app.innerHTML=`<section class="account-page"><span class="eyebrow">TU PERSONAJE DE AVENTURA</span><h1>Tu personaje y sus atuendos</h1>${!fresh?'<p class="account-notice"><strong>Necesitas una cuenta para guardar tu personaje y ganar monedas.</strong> Puedes probar las opciones antes de crearla.</p>':'<p>Tu personaje conserva su cara y su peinado al cambiar de atuendo.</p>'}<div class="avatar-editor"><div id="avatar-preview" class="avatar-preview"></div><div class="character-choices" role="group" aria-label="Elige tu personaje">${characters.map(([id,label])=>`<button type="button" class="character-choice" data-character="${id}" aria-pressed="${draft.character===id}">${avatarSvg({...DEFAULT_AVATAR,character:id},label)}<span>${label}</span><small>${draft.character===id?'Elegido':'Elegir personaje'}</small></button>`).join('')}</div></div><h2>Atuendos completos</h2><p id="coin-wallet" class="coin-wallet"></p><p>Los puntos del ranking no se gastan. Ganas 1 moneda por cada 100 puntos al completar nuevas partidas con tu cuenta.</p><div id="costume-choices" class="costume-choices"></div><div class="costume-motion-controls" role="group" aria-label="Animaciones del personaje">${[['still','Reposo'],['jump','Salto'],['thumb','Enhorabuena'],['dance','Baile']].map(([id,label])=>`<button type="button" class="secondary" data-avatar-motion="${id}">${label}</button>`).join('')}</div><div class="account-actions"><button id="avatar-save" class="primary"></button><button id="avatar-back" class="secondary">Volver al juego</button></div><p id="avatar-status" role="status" aria-live="polite"></p></section>`;
