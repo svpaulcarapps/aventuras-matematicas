@@ -172,6 +172,13 @@ function showChangePassword(){
  };
 }
 function showAvatar(){
+ if(!document.getElementById('avatar-selection-style')){
+  const style=document.createElement('link');
+  style.id='avatar-selection-style';
+  style.rel='stylesheet';
+  style.href=new URL('./avatar-selection.css',import.meta.url).href;
+  document.head.append(style);
+ }
  let fresh=account,saved={};try{saved=typeof fresh?.avatar==='string'?JSON.parse(fresh.avatar):fresh?.avatar||{}}catch{}if(!saved||typeof saved!=='object')saved={};
  let draft={...DEFAULT_AVATAR,...saved,outfit:0,accessory:'none',equipment:{},motion:'still',costume:saved.costume||'none'},presentationTimer;
  const characters=[['boy','Nico'],['girl','Alba'],['curly','Leo'],['bob','Nora'],['vulpi','Vulpi Junior'],['amina','Amina'],['bruno','Bruno']];if(!characters.some(([id])=>id===draft.character))draft.character='boy';
