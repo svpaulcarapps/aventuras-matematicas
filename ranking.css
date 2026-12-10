@@ -1,0 +1,121 @@
+/* Ranking con el mismo estilo que la selección de personajes */
+#app .ranking-dark { padding: 26px 0 55px; max-width: 1100px; margin: auto; }
+#app .ranking-stage {
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 2.5vw, 26px);
+  border: 1px solid #335983;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643);
+  box-shadow: 0 15px 34px #142b4940;
+  color: #fff;
+}
+#app .ranking-head { text-align: center; }
+#app .ranking-kicker { color: #ffe198; font-size: .78rem; font-weight: 850; letter-spacing: .14em; }
+#app .ranking-head h1 { margin: 4px 0; color: #fff; font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+#app .ranking-head p { margin: 0; color: #d3e2f2; }
+
+#app .ranking-dark .rank-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #527695;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #244666, #152944 74%);
+}
+#app .ranking-dark .rank-filters label { display: grid; gap: 4px; color: #ffe198; font-weight: 750; font-size: .85rem; }
+#app .ranking-dark .rank-filters select {
+  width: 100%;
+  border: 1px solid #8cc4e7;
+  border-radius: 12px;
+  background: #f4f9ff;
+  color: #0c1932;
+}
+
+/* Podio */
+#app .rank-podium {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(6px, 2vw, 20px);
+  padding: 22px clamp(8px, 3vw, 40px) 0;
+  overflow: hidden;
+  border: 1px solid #5791af;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 35%, #4c9fbb 0%, #27638a 42%, #102647 85%);
+  box-shadow: inset 0 0 32px #0f2648;
+}
+#app .rank-podium:has(.podium-place:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
+#app .podium-place { display: grid; justify-items: center; gap: 2px; text-align: center; min-width: 0; }
+#app .podium-avatar { width: min(100%, 120px); }
+#app .podium-1 .podium-avatar { width: min(100%, 150px); }
+#app .podium-avatar .pupil-avatar { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 6px #05142788); }
+#app .podium-medal { font-size: 1.6rem; line-height: 1; margin-top: -6px; }
+#app .podium-place strong { margin-bottom: 2px; }
+#app .podium-name { margin-top: 4px; max-width: 100%; overflow: hidden; color: #fff; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+#app .podium-place strong { color: #ffe198; font-size: 1.05rem; }
+#app .podium-block {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #8cc4e780;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, #2f5d88, #142b4a);
+  color: #ffe198;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+#app .podium-1 .podium-block { height: 92px; background: linear-gradient(180deg, #c99a2e, #7a5512); color: #fff3c9; }
+#app .podium-2 .podium-block { height: 66px; background: linear-gradient(180deg, #a9b8c8, #5d6e82); color: #fff; }
+#app .podium-3 .podium-block { height: 48px; background: linear-gradient(180deg, #c27a45, #74401c); color: #ffe3c7; }
+
+/* Resto de la lista */
+#app .ranking-dark .ranking-table { margin: 0; overflow: visible; border: 0; background: none; display: grid; gap: 8px; }
+#app .ranking-dark .ranking-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid #527695;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #244666, #152944 74%);
+  color: #fff;
+}
+#app .ranking-dark .ranking-row > b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0c1932aa;
+  color: #ffe198;
+}
+#app .ranking-dark .rank-person { display: flex; align-items: center; gap: 10px; min-width: 0; color: #fff; font-weight: 800; }
+#app .ranking-dark .rank-person .pupil-avatar { width: 52px; height: 52px; flex: none; }
+#app .ranking-dark .rank-person small { display: block; color: #b9cde2; font-weight: 600; }
+#app .ranking-dark .ranking-row > strong { color: #ffe198; }
+#app .ranking-dark .empty-state,
+#app .ranking-dark #rank-list > p { margin: 0; padding: 20px; border-radius: 14px; background: #0c193266; color: #d3e2f2; text-align: center; }
+#app .ranking-dark #ranking-home { justify-self: center; margin: 4px 0 0; }
+
+@media (max-width: 600px) {
+  #app .ranking-dark .rank-filters { grid-template-columns: 1fr 1fr; }
+  #app .ranking-dark .rank-filters label:last-child { grid-column: 1 / -1; }
+  #app .ranking-dark .rank-filters select { padding: 10px 8px; font-size: .85rem; }
+  #app .rank-podium { padding-inline: 6px; }
+  #app .podium-place strong { margin-bottom: 2px; }
+#app .podium-name { margin-top: 4px; font-size: .85rem; }
+  #app .podium-place strong { font-size: .9rem; }
+  #app .podium-1 .podium-block { height: 70px; }
+  #app .podium-2 .podium-block { height: 50px; }
+  #app .podium-3 .podium-block { height: 36px; }
+}

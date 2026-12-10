@@ -360,46 +360,47 @@
 #app .account-panel #account-error { color: #ffb4a8; font-weight: 750; }
 
 /* Perfil con sesión iniciada */
-#app .account-profile .account-card {
-  display: grid;
-  grid-template-columns: minmax(200px, .8fr) minmax(0, 1.6fr);
-  align-items: stretch;
-  gap: clamp(12px, 2vw, 24px);
-  padding: clamp(12px, 2.5vw, 26px);
-  border: 1px solid #335983;
-  border-radius: 24px;
-  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643);
-  box-shadow: 0 15px 34px #142b4940;
-  color: #fff;
+#app .profile-stage { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+#app .profile-hero { gap: 10px; align-content: start; }
+#app .profile-hero .profile-kicker { color: #ffe198; font-size: .78rem; font-weight: 850; letter-spacing: .14em; }
+#app .profile-hero h1 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.1; }
+#app .profile-avatar { position: relative; isolation: isolate; width: min(100%, 260px); padding-bottom: 12px; }
+#app .profile-avatar::after {
+  content: ""; position: absolute; z-index: -1; bottom: 0; left: 8%; right: 8%; height: 30px;
+  border: 1px solid #8cc4e780; border-radius: 50%;
+  background: radial-gradient(ellipse, #071c39 5%, #182e53 68%, #5b8eb680 100%);
 }
-#app .account-profile .account-card > .pupil-avatar {
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  max-height: none;
-  align-self: stretch;
-  box-sizing: border-box;
-  padding: 16px;
-  border: 1px solid #5791af;
-  border-radius: 18px;
-  background: radial-gradient(ellipse at 50% 40%, #4c9fbb 0%, #27638a 40%, #102647 82%);
-  box-shadow: inset 0 0 32px #0f2648;
-  filter: drop-shadow(0 10px 7px #05142788);
+#app .profile-avatar .pupil-avatar { display: block; width: 100%; height: auto; max-height: 300px; filter: drop-shadow(0 10px 7px #05142788); }
+#app .profile-hero .profile-class { margin: 0; padding: 6px 14px; border-radius: 999px; background: #0c193299; color: #d3e2f2; font-weight: 700; }
+#app .profile-panel { align-content: start; gap: 12px; }
+#app .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#app .profile-stat {
+  display: grid; justify-items: center; gap: 2px; padding: 14px 8px;
+  border: 1px solid #ffda7c66; border-radius: 16px;
+  background: linear-gradient(165deg, #2c547a, #19324f); text-align: center;
 }
-#app .account-profile .account-card > div {
-  display: grid;
-  align-content: center;
-  gap: 2px;
-  padding: 16px 18px;
-  border: 1px solid #527695;
-  border-radius: 18px;
-  background: linear-gradient(165deg, #244666, #152944 74%);
+#app .profile-stat b { color: #ffe198; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1; }
+#app .profile-stat small { color: #d3e2f2; font-weight: 700; }
+#app .profile-stat .reward-coin { font-size: 1.5rem; line-height: 1; }
+#app .profile-stat .profile-stat-icon { font-size: 2rem; line-height: 1.1; }
+#app .profile-h { margin: 6px 0 0; color: #ffe198; font-size: .8rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+#app .profile-data { display: grid; gap: 6px; margin: 0; }
+#app .profile-data > div {
+  display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px;
+  border-radius: 10px; background: #0c193266;
 }
-#app .account-profile .account-card p { margin: 4px 0; color: #d3e2f2; }
-#app .account-profile .account-card strong { color: #ffe198; }
-#app .account-profile .account-card .account-notice { color: #3b2a00; }
+#app .profile-data dt { color: #d3e2f2; }
+#app .profile-data dd { margin: 0; color: #fff; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+#app .profile-panel .account-notice { margin: 0; color: #3b2a00; font-size: .88rem; }
+#app .profile-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#app .profile-settings button { width: 100%; margin: 0; padding: 10px 8px; font-size: .9rem; }
+#app .profile-logout {
+  justify-self: center; margin: 2px 0 0; padding: 6px 10px; border: 0; background: none; box-shadow: none;
+  color: #ffb4a8; font: inherit; font-weight: 750; text-decoration: underline; cursor: pointer;
+}
+#app .profile-panel #account-error:empty { display: none; }
 @media (max-width: 760px) {
-  #app .account-stage, #app .account-profile .account-card { grid-template-columns: minmax(0, 1fr); }
+  #app .account-stage { grid-template-columns: minmax(0, 1fr); }
   #app .account-hero { min-height: 0; }
-  #app .account-profile .account-card > .pupil-avatar { min-height: 220px; height: 240px; }
+  #app .profile-avatar { width: min(70%, 220px); }
 }
