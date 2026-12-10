@@ -1,0 +1,144 @@
+/* Curso, nivel, misiones y datos del jugador con el estilo de la selección de personajes */
+body #app .course-tabs,
+body #app .setup,
+body #app .player-setup {
+  border: 1px solid #335983 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 15px 34px #142b4940 !important;
+  color: #fff;
+}
+body #app .setup { background: linear-gradient(180deg, #0f2140, #13284a) !important; }
+body #app .course-tabs .eyebrow,
+body #app .setup .eyebrow { color: #ffe198 !important; }
+body #app .course-tabs h2,
+body #app .setup h2 { color: #fff !important; }
+body #app .course-tabs p,
+body #app .setup p { color: #d3e2f2 !important; }
+
+/* Curso */
+body #app .course-buttons button {
+  border: 1px solid #527695 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(165deg, #2c547a, #19324f) !important;
+  box-shadow: 0 4px 10px #09152888 !important;
+  color: #ffe198 !important;
+  transition: transform .15s, box-shadow .15s;
+}
+body #app .course-buttons button small { color: #d3e2f2 !important; }
+body #app .course-buttons button:hover { transform: translateY(-2px); }
+body #app .course-buttons button[aria-pressed="true"] {
+  border-color: #ffda7c !important;
+  background: radial-gradient(ellipse at 50% 30%, #4c9fbb, #27638a 55%, #143457) !important;
+  box-shadow: 0 0 0 3px #ffda7ca6, 0 0 22px #ffda7c55 !important;
+  color: #fff !important;
+}
+
+/* Misiones: la cabecera y las tarjetas forman un solo panel */
+body #app .setup {
+  margin-bottom: 0 !important;
+  padding: clamp(16px, 2.5vw, 26px) clamp(16px, 2.5vw, 26px) 10px !important;
+  border-bottom: 0 !important;
+  border-radius: 24px 24px 0 0 !important;
+  box-shadow: none !important;
+}
+body #app .setup + .routes {
+  margin-top: 0 !important;
+  padding: 10px clamp(16px, 2.5vw, 26px) clamp(16px, 2.5vw, 26px) !important;
+  border: 1px solid #335983;
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  background: linear-gradient(180deg, #13284a, #172643);
+  box-shadow: 0 15px 34px #142b4940;
+}
+
+/* Nivel */
+body #app .level-choice {
+  border: 1px solid #527695 !important;
+  border-radius: 16px !important;
+  background: #0c193299 !important;
+  box-shadow: none !important;
+}
+body #app .level-choice button {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #d3e2f2 !important;
+}
+body #app .level-choice button small { color: #9fb6cf !important; }
+body #app .level-choice button[aria-pressed="true"] {
+  border-color: #ffda7c !important;
+  background: linear-gradient(180deg, #ffe38f, #f5c24a) !important;
+  color: #2b1d00 !important;
+  box-shadow: 0 0 14px #ffda7c66 !important;
+}
+body #app .level-choice button[aria-pressed="true"] small { color: #5a4310 !important; }
+
+/* Tarjetas de misión */
+body #app .route {
+  border: 1px solid #527695 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(165deg, #244666, #152944 74%) !important;
+  box-shadow: 0 6px 14px #0915288a !important;
+  outline: 0 !important;
+  color: #fff;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+body #app .route:hover { transform: translateY(-3px); border-color: #8cc4e7 !important; }
+body #app .route .route-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #4c9fbb, #27638a 60%, #143457);
+  box-shadow: inset 0 0 14px #0f2648, 0 0 0 1px #8cc4e780;
+}
+body #app .route h3 { color: #fff !important; }
+body #app .route p { color: #d3e2f2 !important; }
+body #app .route .route-ref { color: #b9cde2 !important; }
+body #app .route .route-bottom { color: #ffe198 !important; }
+body #app .route .route-number {
+  border: 1px solid #ffda7c99 !important;
+  border-radius: 999px !important;
+  background: #0c1932cc !important;
+  color: #ffe198 !important;
+}
+body #app .route.chosen {
+  border-color: #ffda7c !important;
+  background: radial-gradient(ellipse at 30% 0%, #3d86a8 0%, #22507a 45%, #152944 85%) !important;
+  box-shadow: 0 0 0 3px #ffda7ca6, 0 0 26px #ffda7c44 !important;
+}
+
+/* Ver todas las misiones */
+body #app .routes-toggle { margin: 16px 0 !important; }
+
+/* Datos del jugador */
+body #app .player-setup { padding: clamp(14px, 2.5vw, 22px) !important; }
+body #app .player-setup label { color: #ffe198 !important; font-weight: 750; }
+body #app .player-setup input,
+body #app .player-setup select {
+  border: 1px solid #8cc4e7 !important;
+  border-radius: 12px !important;
+  background: #f4f9ff !important;
+  color: #0c1932 !important;
+}
+body #app .player-setup input:focus-visible,
+body #app .player-setup select:focus-visible { outline: 3px solid #ffda7c; outline-offset: 2px; }
+
+/* Barra de jugar */
+body #app .launch {
+  padding: 12px 18px !important;
+  border: 1px solid #527695;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #244666, #152944 74%);
+  color: #d3e2f2;
+}
+body #app .launch label, body #app .launch .personal { color: #d3e2f2 !important; }
+
+@media (max-width: 640px) {
+  body #app .route .route-icon { width: 56px; height: 56px; }
+  body #app .route .route-icon .ui-icon { width: 46px; height: 46px; }
+  body #app .route .route-bottom { grid-column: 1 / -1; margin-top: 6px; }
+}
