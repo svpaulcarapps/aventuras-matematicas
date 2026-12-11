@@ -142,3 +142,43 @@ body #app .launch label, body #app .launch .personal { color: #d3e2f2 !important
   body #app .route .route-icon .ui-icon { width: 46px; height: 46px; }
   body #app .route .route-bottom { grid-column: 1 / -1; margin-top: 6px; }
 }
+
+/* Cabecera con el mismo estilo que los menús */
+html body > header,
+html body > header.game-header {
+  border: 1px solid #335983 !important;
+  background: linear-gradient(120deg, #0c1932, #163352 60%, #172643) !important;
+  box-shadow: 0 12px 28px #142b4955 !important;
+  color: #fff !important;
+}
+html body > header .brand,
+html body > header .brand span { color: #d3e2f2 !important; }
+html body > header .brand b,
+html body > header .brand strong { color: #ffe198 !important; }
+html body > header nav button,
+html body > header nav a {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  transition: background .15s, border-color .15s;
+}
+html body > header nav button:hover,
+html body > header nav a:hover {
+  border-color: #ffda7c88 !important;
+  background: #ffffff12 !important;
+}
+html body > header nav button:focus-visible,
+html body > header nav a:focus-visible { outline: 3px solid #ffda7c !important; outline-offset: 2px; }
+html body > header nav button[aria-pressed="false"] { opacity: .7; }
+html body > header nav .svp-portal-link {
+  border-color: #ffda7c88 !important;
+  border-radius: 999px !important;
+  background: #0c1932aa !important;
+  color: #ffe198 !important;
+}
+html body > header nav .level-tag {
+  border-color: #335983 !important;
+  color: #8fb0cf !important;
+}
