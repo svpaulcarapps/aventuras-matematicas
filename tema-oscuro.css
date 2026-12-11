@@ -266,7 +266,7 @@ html body > header nav .cara-cuenta {
   padding: 0 !important;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 35%, #4c9fbb, #27638a 60%, #143457);
-  box-shadow: 0 0 0 2px #ffda7c, 0 0 10px #ffda7c66;
+  box-shadow: 0 0 10px #ffda7c66;
 }
 html body > header nav .cara-cuenta > svg {
   position: absolute;
@@ -277,6 +277,8 @@ html body > header nav .cara-cuenta > svg {
   max-height: none !important;
   transform: translateX(-50%);
 }
+html body > header nav .cara-cuenta > img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+html body > header nav .con-cara::before { display: none; }
 html body > header nav .con-cara > .ui-icon-wrap,
 html body > header nav .con-cara > .glyph { display: none !important; }
 

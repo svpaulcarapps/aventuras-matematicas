@@ -5,6 +5,13 @@ const SERVICIO = 'https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1M
 const CLAVE = 'oaoa-cara';
 
 const botones = () => [...document.querySelectorAll('body > header #pupil-link, body > header [data-panel="Mi cuenta"]')];
+const PERSONAJES = ['boy', 'girl', 'curly', 'bob', 'vulpi', 'amina', 'bruno'];
+function personajeDe(avatar) {
+  let datos = avatar;
+  if (typeof datos === 'string') { try { datos = JSON.parse(datos) } catch { datos = {} } }
+  const id = datos?.character;
+  return PERSONAJES.includes(id) ? id : 'boy';
+}
 const leer = () => { try { return JSON.parse(sessionStorage.getItem(CLAVE) || 'null') } catch { return null } };
 
 function pintar(avatar) {
@@ -17,7 +24,16 @@ function pintar(avatar) {
       cara.setAttribute('aria-hidden', 'true');
       boton.prepend(cara);
     }
-    cara.innerHTML = avatarSvg(avatar, '');
+    const personaje = personajeDe(avatar);
+    if (cara.dataset.personaje !== personaje) {
+      cara.dataset.personaje = personaje;
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      img.src = new URL(`./assets/characters/cabeza-${personaje}.webp?v=1`, import.meta.url).href;
+      img.onerror = () => { cara.innerHTML = avatarSvg(avatar, ''); };
+      cara.replaceChildren(img);
+    }
     boton.classList.add('con-cara');
   }
 }
