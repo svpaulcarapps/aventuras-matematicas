@@ -292,3 +292,141 @@ html body > header nav .con-cara > .glyph { display: none !important; }
   html body > header nav > button:not([hidden])::before,
   html body > header nav > a::before { top: 6px; width: 34px; height: 34px; }
 }
+
+/* Vulpi tiene más aire bajo los pies en su dibujo: lo bajamos para que pise el suelo */
+.pupil-avatar:has(g[data-avatar-character="vulpi"]) { translate: 0 6%; }
+header .cara-cuenta > .pupil-avatar:has(g[data-avatar-character="vulpi"]) { translate: 0 0; }
+
+/* Página de personaje y atuendos */
+body #app .account-page:has(.avatar-editor) {
+  border: 1px solid #335983 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 15px 34px #142b4940 !important;
+  color: #fff;
+}
+body #app .account-page:has(.avatar-editor) > h1,
+body #app .account-page:has(.avatar-editor) > h2,
+body #app .account-page:has(.avatar-editor) h2 { color: #fff !important; }
+body #app .account-page:has(.avatar-editor) .eyebrow { color: #ffe198 !important; }
+body #app .account-page:has(.avatar-editor) > p { color: #d3e2f2 !important; }
+
+/* Botones: el principal en dorado y los demás como fichas oscuras */
+body #app button.primary,
+body #app a.primary {
+  border: 1px solid #e0a92e !important;
+  background: linear-gradient(180deg, #ffe38f, #f5c24a) !important;
+  box-shadow: 0 4px 0 #b98320, 0 8px 18px #00000033 !important;
+  color: #2b1d00 !important;
+}
+body #app button.secondary,
+body #app a.secondary,
+body #app .costume-motion-controls button {
+  border: 1px solid #527695 !important;
+  background: linear-gradient(165deg, #2c547a, #19324f) !important;
+  box-shadow: 0 4px 0 #0c1a30, 0 8px 16px #00000026 !important;
+  color: #fff !important;
+}
+body #app button.secondary:hover,
+body #app a.secondary:hover,
+body #app .costume-motion-controls button:hover { border-color: #ffda7c !important; }
+body #app button.secondary[aria-pressed="true"],
+body #app .costume-motion-controls button[aria-pressed="true"] {
+  border-color: #ffda7c !important;
+  box-shadow: 0 0 0 3px #ffda7ca6, 0 0 16px #ffda7c55 !important;
+}
+body #app button.primary:focus-visible,
+body #app button.secondary:focus-visible { outline: 3px solid #ffda7c !important; outline-offset: 3px; }
+body #app .account-notice, body #app .account-notice * { color: #3b2a00 !important; }
+
+/* Cómo se juega */
+body #app .learn {
+  padding: clamp(18px, 3vw, 34px) !important;
+  border: 1px solid #335983 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 15px 34px #142b4940 !important;
+}
+body #app .learn > .eyebrow { color: #ffe198 !important; }
+body #app .learn > h1 { color: #fff !important; }
+body #app .learn > h1 em { color: #ffe198 !important; }
+body #app .learn > p { color: #d3e2f2 !important; }
+body #app .learn .lesson-grid article {
+  border: 1px solid #527695 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(165deg, #244666, #152944 74%) !important;
+  box-shadow: 0 6px 14px #0915288a !important;
+  color: #d3e2f2 !important;
+}
+body #app .learn .lesson-grid article > span:first-child {
+  display: inline-grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #4c9fbb, #27638a 60%, #143457);
+  box-shadow: inset 0 0 12px #0f2648, 0 0 0 1px #8cc4e780;
+}
+body #app .learn .lesson-grid h2 { color: #fff !important; }
+body #app .learn .lesson-grid p { color: #d3e2f2 !important; }
+body #app .learn .lesson-grid summary { color: #ffe198 !important; }
+body #app .learn .lesson-grid details * { color: #d3e2f2; }
+
+/* Pantallas de juego */
+body #app .work-head {
+  padding: clamp(14px, 2.4vw, 22px) clamp(16px, 2.6vw, 26px) !important;
+  border: 1px solid #335983 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 12px 28px #142b4940 !important;
+}
+body #app .work-head .eyebrow { color: #ffe198 !important; }
+body #app .work-head h1 { color: #fff !important; }
+body #app .work-head p,
+body #app .work-head .mistake-count { color: #d3e2f2 !important; }
+body #app .work-head .operation { color: #fff !important; }
+body #app .work-head .operation span { color: #8fb0cf !important; }
+body #app .work-head .operation strong {
+  border-color: #ffda7c !important;
+  background: #ffda7c22 !important;
+  color: #ffe198 !important;
+}
+body #app .workspace,
+body #app .toolbox { border-color: #335983 !important; border-radius: 22px !important; overflow: hidden; }
+body #app .workspace-top {
+  border-bottom: 1px solid #335983 !important;
+  background: linear-gradient(120deg, #0c1932, #163352) !important;
+  color: #ffe198 !important;
+}
+body #app .workspace-top > span { color: #ffe198 !important; }
+body #app .toolbox {
+  border: 1px solid #335983 !important;
+  background: linear-gradient(160deg, #163352, #0c1932) !important;
+  color: #d3e2f2 !important;
+}
+body #app .toolbox .eyebrow { color: #ffe198 !important; }
+body #app .toolbox h2 { color: #fff !important; }
+body #app .toolbox p,
+body #app .toolbox li,
+body #app .toolbox summary { color: #d3e2f2 !important; }
+body #app .workspace-top button,
+body #app .action-dock button,
+body #app .toolbox button:not(.primary) {
+  border: 1px solid #527695 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(165deg, #2c547a, #19324f) !important;
+  box-shadow: 0 3px 0 #0c1a30 !important;
+  color: #fff !important;
+}
+body #app .workspace-top button:hover:not(:disabled),
+body #app .action-dock button:hover:not(:disabled),
+body #app .toolbox button:not(.primary):hover:not(:disabled) { border-color: #ffda7c !important; }
+body #app .workspace-top button:disabled,
+body #app .action-dock button:disabled,
+body #app .toolbox button:disabled { opacity: .45; }
+body #app .toolbox button.idea {
+  border: 1px solid #e0a92e !important;
+  background: linear-gradient(180deg, #ffe38f, #f5c24a) !important;
+  box-shadow: 0 3px 0 #b98320 !important;
+  color: #2b1d00 !important;
+}
