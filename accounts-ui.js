@@ -1,3 +1,4 @@
+import {caraCuenta} from './cara-cuenta.js?v=20261211';
 import {COSTUMES} from './costumes.js?v=20261210-fotogramas';
 import {DEFAULT_SCHOOL,schoolName,schoolOptions} from './schools.js?v=20261120-guia-v2';
 import {avatarSvg,DEFAULT_AVATAR} from './avatar.js?v=20261210-fotogramas';
@@ -36,7 +37,7 @@ function useLanguageHeader(){
  },true);
 }
 async function api(body,query=''){const response=await fetch('/api/accounts'+query,{method:body?'POST':'GET',headers:{...(body?{'Content-Type':'application/json'}:{}),...(adminKey?{'X-Accounts-Key':adminKey}:{})},...(body?{body:JSON.stringify(body)}:{})});const data=await response.json();if(!response.ok)throw Error(data.error||'No se ha podido conectar.');return data}
-function setAccount(a){account=a;window.oaoaAccount=a;$('#pupil-link').textContent=a?'Mi cuenta · '+a.name:'Mi cuenta';hooks.onAccount(a)}
+function setAccount(a){account=a;window.oaoaAccount=a;const pl=$('#pupil-link');if(pl)pl.title=a?'Mi cuenta · '+a.name:'Mi cuenta';caraCuenta(a);hooks.onAccount(a)}
 export function setupAccounts(options){hooks=options;const nav=$('header nav');for(const [id,label,handler] of [['pupil-link','Mi cuenta',showAccount]]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=()=>hooks.leave(handler);nav.insertBefore(b,$('#teacher-link'))}window.oaoaOpenAccounts=showAdmin;useLanguageHeader();const resetToken=new URLSearchParams(location.search).get('reset');if(resetToken){const clean=new URL(location.href);clean.searchParams.delete('reset');history.replaceState(null,'',clean)}return api().then(d=>{setAccount(d.account);if(/^[a-f0-9]{64}$/.test(resetToken||''))showReset(resetToken);else if(avatarFromLanguage){if(account)showAvatar();else showAccount()}else if(profileFromLanguage)showAccount()}).catch(()=>{if(/^[a-f0-9]{64}$/.test(resetToken||''))showReset(resetToken);else if(profileFromLanguage)showAccount()});}
 function showAccount(register=false){
  loadAvatarStyles();
